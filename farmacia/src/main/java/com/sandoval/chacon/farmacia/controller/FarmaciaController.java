@@ -1,11 +1,16 @@
 package com.sandoval.chacon.farmacia.controller;
 
 import com.sandoval.chacon.farmacia.model.Medicamento;
+import com.sandoval.chacon.farmacia.repository.FarmaciaRepository;
+import com.sandoval.chacon.farmacia.repository.FarmaciaRepositoryImpl;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+
+import java.util.List;
 
 public class FarmaciaController {
     @FXML
@@ -44,10 +49,23 @@ public class FarmaciaController {
     public TableColumn<Medicamento, Long> columnaAnioVencimiento;
     @FXML
     public TableColumn<Medicamento, Double> columnaPrecio;
+    @FXML
+    public ComboBox<String> comboTipoComprimido;
+    @FXML
+    public ComboBox<String> comboTipoJArabe;
 
+    FarmaciaRepository repository;
+    ObservableList listaObservable = FXCollections.observableArrayList(repository.listarMedicamentos());
+
+    public FarmaciaController(){
+        this.repository = new FarmaciaRepositoryImpl();
+    }
     @FXML
     private void initialize(){
         inicializarComboBoxTipo();
+        inicializarComboBoxTipoComprimidos();
+        inicializarComboBoxTipoJarabes();
+        inicializarTabla();
     };
 
     private void inicializarComboBoxTipo(){
@@ -62,6 +80,20 @@ public class FarmaciaController {
             }
         });
         comboTipoMedicamento.getSelectionModel().selectFirst();
+    }
+
+    private void inicializarComboBoxTipoComprimidos(){
+        comboTipoComprimido.setItems(FXCollections.observableArrayList("Analgésico",
+                "Antibiótico", "Antihistamínico"));
+    }
+
+    private void inicializarComboBoxTipoJarabes(){
+        comboTipoJArabe.setItems(FXCollections.observableArrayList("Frutilla",
+                "Naranja", "Cereza"));
+    }
+
+    private void inicializarTabla(){
+        tablaMedicamentos.setItems(listaObservable);
     }
 
     public void onAgregarMedicamento(MouseEvent mouseEvent) {

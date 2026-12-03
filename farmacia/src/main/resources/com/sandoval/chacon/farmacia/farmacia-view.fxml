@@ -38,7 +38,7 @@
                 <HBox fx:id="hboxComprimidos" disable="true">
                     <VBox spacing="10">
                         <Text text="¿Es recubierto?:" />
-                        <ComboBox promptText="Tipo de Comprimido:" />
+                        <ComboBox fx:id="comboTipoComprimido" promptText="Tipo de Comprimido:" />
                     </VBox>
                     <VBox>
                         <CheckBox fx:id="checkRecubierto" />
@@ -50,7 +50,7 @@
                 <HBox fx:id="hboxJarabe" disable="true">
                     <VBox spacing="10">
                         <Text text="¿Es pediatrico?:" />
-                        <ComboBox promptText="Sabor Jarabe:" />
+                        <ComboBox fx:id="comboTipoJArabe" promptText="Sabor Jarabe:" />
                   <HBox.margin>
                      <Insets top="10.0" />
                   </HBox.margin>
