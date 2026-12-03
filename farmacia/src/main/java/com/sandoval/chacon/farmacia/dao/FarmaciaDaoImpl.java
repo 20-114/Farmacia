@@ -11,20 +11,20 @@ import java.util.List;
 
 public class FarmaciaDaoImpl implements FarmaciaDao{
 
-    private static final String LISTAR = "SELECT id, receta, descripcion, anioVencimiento, precio, formato "
+    private static final String LISTAR = "SELECT id, requiereReceta, descripcion, anioVencimiento, precio, formato "
             +"FROM medicamentos; ";
 
-    private static final String CREAR = "INSERT INTO medicamentos(receta, descripcion, anioVencimiento, precio, formato) " +
+    private static final String CREAR = "INSERT INTO medicamentos(requiereReceta, descripcion, anioVencimiento, precio, formato) " +
             "VALUES (?, ?, ?, ?, ?)";
 
     private static final String ACTUALIZAR = "UPDATE medicamentos SET " +
-            "receta = ?, descripcion = ?, anioVencimiento = ?, precio = ?, formato = ? " +
+            "requiereReceta = ?, descripcion = ?, anioVencimiento = ?, precio = ?, formato = ? " +
             "WHERE id = ?";
 
     private static final String ELIMINAR = "DELETE FROM medicamentos WHERE id = ?";
 
     private static final String BUSCAR_POR_ID = "SELECT "
-            + "id, receta, descripcion, anioVencimiento, precio, formato "
+            + "id, requiereReceta, descripcion, anioVencimiento, precio, formato "
             + "FROM medicamentos"
             +"WHERE id = ?";
 
