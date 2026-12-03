@@ -35,7 +35,7 @@
             </VBox>
 
             <VBox>
-                <HBox>
+                <HBox fx:id="hboxComprimidos" disable="true">
                     <VBox spacing="10">
                         <Text text="¿Es recubierto?:" />
                         <ComboBox promptText="Tipo de Comprimido:" />
@@ -47,8 +47,8 @@
                         </padding>
                     </VBox>
                 </HBox>
-                <HBox>
-                    <VBox spacing="10" disable="true">
+                <HBox fx:id="hboxJarabe" disable="true">
+                    <VBox spacing="10">
                         <Text text="¿Es pediatrico?:" />
                         <ComboBox promptText="Sabor Jarabe:" />
                   <HBox.margin>
@@ -71,8 +71,8 @@
 
         <HBox spacing="5">
             <Button fx:id="botonAgregar" onMouseClicked="#onAgregarMedicamento" text="Agregar" />
-            <Button fx:id="botonActualizar" onMouseClicked="#onActualizarMedicamento" text="Actualizar" />
-            <Button fx:id="botonEliminar" onMouseClicked="#onEliminarMedicamento" text="Eliminar" />
+            <Button fx:id="botonActualizar" onMouseClicked="#onActualizarMedicamento" text="Actualizar" disable="true"/>
+            <Button fx:id="botonEliminar" onMouseClicked="#onEliminarMedicamento" text="Eliminar" disable="true"/>
             <padding>
                 <Insets top="7.0" />
             </padding>
@@ -80,7 +80,7 @@
 
     </VBox>
 
-    <TableView fx:id="tablaMedicamentos" prefHeight="146.0" prefWidth="402.0">
+    <TableView fx:id="tablaMedicamentos" prefHeight="146.0" prefWidth="402.0" onMouseClicked="#onSeleccionarMedicamento">
         <columns>
             <TableColumn fx:id="columnaId" text="ID" />
             <TableColumn fx:id="columnaReceta" text="Receta" />

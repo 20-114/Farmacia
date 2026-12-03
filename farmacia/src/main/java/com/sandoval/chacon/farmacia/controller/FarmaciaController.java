@@ -1,6 +1,7 @@
 package com.sandoval.chacon.farmacia.controller;
 
 import com.sandoval.chacon.farmacia.model.Medicamento;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
@@ -45,7 +46,23 @@ public class FarmaciaController {
     public TableColumn<Medicamento, Double> columnaPrecio;
 
     @FXML
-    private void inicialize(){};
+    private void initialize(){
+        inicializarComboBoxTipo();
+    };
+
+    private void inicializarComboBoxTipo(){
+        comboTipoMedicamento.setItems(FXCollections.observableArrayList("Comprimido", "Jarabe"));
+        comboTipoMedicamento.valueProperty().addListener((obs, anterior, actual) -> {
+            if ("Comprimido".equals(actual)){
+                hboxJarabe.setDisable(true);
+                hboxComprimidos.setDisable(false);
+            } else if ("Jarabe".equals(actual)){
+                hboxComprimidos.setDisable(true);
+                hboxJarabe.setDisable(false);
+            }
+        });
+        comboTipoMedicamento.getSelectionModel().selectFirst();
+    }
 
     public void onAgregarMedicamento(MouseEvent mouseEvent) {
     }

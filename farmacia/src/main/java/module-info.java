@@ -5,6 +5,7 @@ module com.sandoval.chacon.farmacia {
     requires org.controlsfx.controls;
     requires org.kordamp.bootstrapfx.core;
     requires java.sql;
+    requires com.oracle.database.jdbc;
 
     opens com.sandoval.chacon.farmacia to javafx.fxml;
     exports com.sandoval.chacon.farmacia;

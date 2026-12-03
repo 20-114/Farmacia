@@ -6,29 +6,31 @@ import com.sandoval.chacon.farmacia.model.Medicamento;
 import java.util.List;
 
 public class FarmaciaRepositoryImpl implements FarmaciaRepository{
+    FarmaciaRepositoryImpl dao;
 
     @Override
-    public List<Medicamento> obtenerJuegos() throws FarmaciaDaoException {
-        return List.of();
+    public List<Medicamento> listarMedicamentos() throws FarmaciaDaoException {
+        return this.dao.listarMedicamentos();
     }
 
     @Override
-    public Medicamento obtenerJuegoPorId(Long id) throws FarmaciaDaoException {
-        return null;
-    }
-
-    @Override
-    public void crearJuego(Medicamento medicamento) throws FarmaciaDaoException {
-
-    }
-
-    @Override
-    public void actualizarJuego(Long id, Medicamento medicamento) throws FarmaciaDaoException {
+    public Medicamento obtenerMedicamentoPorId(Long id) throws FarmaciaDaoException {
+        return this.dao.obtenerMedicamentoPorId(id);
 
     }
 
     @Override
-    public void eliminarJuegoPorId(Long id) throws FarmaciaDaoException {
+    public void crearMedicamento(Medicamento medicamento) throws FarmaciaDaoException {
+        this.dao.crearMedicamento(medicamento);
+    }
 
+    @Override
+    public void actualizarMedicamento(Long id, Medicamento medicamento) throws FarmaciaDaoException {
+        this.dao.actualizarMedicamento(id, medicamento);
+    }
+
+    @Override
+    public void eliminarMedicamentoPorId(Long id) throws FarmaciaDaoException {
+        this.dao.eliminarMedicamentoPorId(id);
     }
 }
