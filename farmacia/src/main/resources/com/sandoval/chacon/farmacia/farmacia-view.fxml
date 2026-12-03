@@ -1,16 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.sandoval.chacon.farmacia.controller.FarmaciaController">
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sandoval.chacon.farmacia.controller.FarmaciaController">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+    <VBox>
+        <ComboBox fx:id="comboTipoMedicamento" promptText="Selecciona el tipo" />
+        <HBox>
+
+            <VBox spacing="17">
+                <Text text="¿Requiere receta?:" />
+                <Text text="Descripción:" />
+                <Text text="Año de vencimiento:" />
+                <Text text="Precio:" />
+            <padding>
+               <Insets right="4.0" />
+            </padding>
+            </VBox>
+
+            <VBox spacing="10">
+                <CheckBox fx:id="checkReceta" />
+                <TextField fx:id="txtDescripcion" />
+                <TextField fx:id="txtAnioVencimiento" />
+                <TextField fx:id="txtPrecio" />
+                <padding>
+                    <Insets right="7.0" />
+                </padding>
+            </VBox>
+
+            <VBox>
+                <HBox fx:id="hboxComprimidos" disable="true">
+                    <VBox spacing="10">
+                        <Text text="¿Es recubierto?:" />
+                        <ComboBox promptText="Tipo de Comprimido:" />
+                    </VBox>
+                    <VBox>
+                        <CheckBox fx:id="checkRecubierto" />
+                        <padding>
+                            <Insets left="8.0" />
+                        </padding>
+                    </VBox>
+                </HBox>
+                <HBox fx:id="hboxJarabe" disable="true">
+                    <VBox spacing="10">
+                        <Text text="¿Es pediatrico?:" />
+                        <ComboBox promptText="Sabor Jarabe:" />
+                  <HBox.margin>
+                     <Insets top="10.0" />
+                  </HBox.margin>
+                    </VBox>
+                    <VBox>
+                        <CheckBox fx:id="checkPediatrico" />
+                        <padding>
+                            <Insets left="50.0" />
+                        </padding>
+                  <HBox.margin>
+                     <Insets top="10.0" />
+                  </HBox.margin>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+        </HBox>
+
+        <HBox spacing="5">
+            <Button fx:id="botonAgregar" onMouseClicked="#onAgregarMedicamento" text="Agregar" />
+            <Button fx:id="botonActualizar" onMouseClicked="#onActualizarMedicamento" text="Actualizar" disable="true"/>
+            <Button fx:id="botonEliminar" onMouseClicked="#onEliminarMedicamento" text="Eliminar" disable="true"/>
+            <padding>
+                <Insets top="7.0" />
+            </padding>
+        </HBox>
+
+    </VBox>
+
+    <TableView fx:id="tablaMedicamentos" prefHeight="146.0" prefWidth="402.0" onMouseClicked="#onSeleccionarMedicamento">
+        <columns>
+            <TableColumn fx:id="columnaId" text="ID" />
+            <TableColumn fx:id="columnaReceta" text="Receta" />
+            <TableColumn fx:id="columnaDescripción" text="Descripción" />
+            <TableColumn fx:id="columnaAnioVencimiento" text="Año de Vencimiento" />
+            <TableColumn fx:id="columnaPrecio" text="Precio" />
+        </columns>
+    </TableView>
+
 </VBox>
