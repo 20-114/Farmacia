@@ -11,7 +11,7 @@ import java.util.List;
 
 public class FarmaciaDaoImpl implements FarmaciaDao{
 
-    private static final String LISTAR = "SEELCT id, receta, descripcion, anioVencimiento, precio, formato "
+    private static final String LISTAR = "SELECT id, receta, descripcion, anioVencimiento, precio, formato "
             +"FROM medicamentos; ";
 
     private static final String CREAR = "INSERT INTO medicamentos(receta, descripcion, anioVencimiento, precio, formato) " +

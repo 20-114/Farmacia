@@ -54,8 +54,8 @@ public class FarmaciaController {
     @FXML
     public ComboBox<String> comboTipoJArabe;
 
-    FarmaciaRepository repository;
-    ObservableList listaObservable = FXCollections.observableArrayList(repository.listarMedicamentos());
+    FarmaciaRepositoryImpl repository;
+    ObservableList listaObservable;
 
     public FarmaciaController(){
         this.repository = new FarmaciaRepositoryImpl();
@@ -93,6 +93,7 @@ public class FarmaciaController {
     }
 
     private void inicializarTabla(){
+        listaObservable = FXCollections.observableArrayList(repository.listarMedicamentos());
         tablaMedicamentos.setItems(listaObservable);
     }
 

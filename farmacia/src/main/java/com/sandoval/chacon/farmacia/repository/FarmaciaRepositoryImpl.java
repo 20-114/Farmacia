@@ -1,21 +1,32 @@
 package com.sandoval.chacon.farmacia.repository;
 
 import com.sandoval.chacon.farmacia.dao.FarmaciaDaoException;
+import com.sandoval.chacon.farmacia.dao.FarmaciaDaoImpl;
 import com.sandoval.chacon.farmacia.model.Medicamento;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class FarmaciaRepositoryImpl implements FarmaciaRepository{
-    FarmaciaRepositoryImpl dao;
+    FarmaciaDaoImpl dao;
+
+    public FarmaciaRepositoryImpl(){
+        this.dao = new FarmaciaDaoImpl();
+    }
 
     @Override
     public List<Medicamento> listarMedicamentos() throws FarmaciaDaoException {
-        return this.dao.listarMedicamentos();
+        List<Medicamento> lista = null;
+        lista = this.dao.listarMedicamentos();
+        if (lista == null){
+            return new ArrayList<>();
+        }
+        return lista;
     }
 
     @Override
     public Medicamento obtenerMedicamentoPorId(Long id) throws FarmaciaDaoException {
-        return this.dao.obtenerMedicamentoPorId(id);
+        return this.dao.buscarMedicamentoPorId(id);
 
     }
 
