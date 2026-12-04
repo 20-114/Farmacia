@@ -2,7 +2,7 @@ package com.sandoval.chacon.farmacia.model;
 import java.time.Year;
 
 public abstract class Medicamento {
-    private long id;
+    private Long id;
     private Boolean requiereReceta;
     private String descripcion;
     private int anioVencimiento;

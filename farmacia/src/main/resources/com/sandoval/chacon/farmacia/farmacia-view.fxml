@@ -71,8 +71,8 @@
 
         <HBox spacing="5">
             <Button fx:id="botonAgregar" onMouseClicked="#onAgregarMedicamento" text="Agregar" />
-            <Button fx:id="botonActualizar" onMouseClicked="#onActualizarMedicamento" text="Actualizar" disable="true"/>
-            <Button fx:id="botonEliminar" onMouseClicked="#onEliminarMedicamento" text="Eliminar" disable="true"/>
+            <Button fx:id="botonActualizar" disable="true" onMouseClicked="#onActualizarMedicamento" text="Actualizar" />
+            <Button fx:id="botonEliminar" disable="true" onMouseClicked="#onEliminarMedicamento" text="Eliminar" />
             <padding>
                 <Insets top="7.0" />
             </padding>
@@ -80,14 +80,18 @@
 
     </VBox>
 
-    <TableView fx:id="tablaMedicamentos" prefHeight="146.0" prefWidth="402.0" onMouseClicked="#onSeleccionarMedicamento">
+    <TableView fx:id="tablaMedicamentos" onMouseClicked="#onSeleccionarMedicamento" prefHeight="210.0" prefWidth="448.0">
         <columns>
-            <TableColumn fx:id="columnaId" text="ID" />
-            <TableColumn fx:id="columnaReceta" text="Receta" />
-<!--            <TableColumn fx:id="columnaTipo" text="Tipo" />-->
-            <TableColumn fx:id="columnaDescripcion" text="Descripción" />
-            <TableColumn fx:id="columnaAnioVencimiento" text="Año de Vencimiento" />
-            <TableColumn fx:id="columnaPrecio" text="Precio" />
+            <TableColumn fx:id="columnaId" prefWidth="45.0" text="ID" />
+            <TableColumn fx:id="columnaReceta" prefWidth="65.0" text="Receta" />
+            <TableColumn fx:id="columnaTipo" prefWidth="95.0" text="Tipo" />
+            <TableColumn fx:id="columnaDescripcion" prefWidth="150.0" text="Descripción" />
+            <TableColumn fx:id="columnaAnioVencimiento" prefWidth="95.0" text="Vencimiento" />
+            <TableColumn fx:id="columnaPrecio" prefWidth="75.0" text="Precio" />
+            <TableColumn fx:id="columnaRecubierto" prefWidth="85.0" text="Recubierto" />
+            <TableColumn fx:id="columnaTipoComprimido" prefWidth="115.0" text="Tipo Comp." />
+            <TableColumn fx:id="columnaPediatrico" prefWidth="80.0" text="Pediátrico" />
+            <TableColumn fx:id="columnaSabor" prefWidth="75.0" text="Sabor" />
         </columns>
     </TableView>
 
