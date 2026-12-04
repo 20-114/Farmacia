@@ -44,4 +44,6 @@ public class Jarabe extends Medicamento{
                 + ", Pediátrico: " + esPediatrico
                 + ", Sabor: " + sabor;
     }
+
+
 }

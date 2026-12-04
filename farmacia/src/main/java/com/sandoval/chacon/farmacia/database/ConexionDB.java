@@ -33,8 +33,7 @@ public class ConexionDB {
                         + "requiereReceta BOOLEAN DEFAULT FALSE NOT NULL, "
                         + "descripcion VARCHAR2(200) NOT NULL, "
                         + "anioVencimiento NUMBER NOT NULL,"
-                        + "precio NUMBER NOT NULL,"
-                        + "formato VARCHAR2(20) NOT NULL"
+                        + "precio NUMBER NOT NULL"
                         + ")";
         try (
                 Connection con = ConexionDB.obtenerConexion();

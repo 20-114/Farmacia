@@ -11,21 +11,21 @@ import java.util.List;
 
 public class FarmaciaDaoImpl implements FarmaciaDao{
 
-    private static final String LISTAR = "SELECT id, requiereReceta, descripcion, anioVencimiento, precio, formato "
+    private static final String LISTAR = "SELECT id, requiereReceta, descripcion, anioVencimiento, precio "
             +"FROM medicamentos; ";
 
-    private static final String CREAR = "INSERT INTO medicamentos(requiereReceta, descripcion, anioVencimiento, precio, formato) " +
-            "VALUES (?, ?, ?, ?, ?)";
+    private static final String CREAR = "INSERT INTO medicamentos(requiereReceta, descripcion, anioVencimiento, precio) " +
+            "VALUES (?, ?, ?, ?)";
 
     private static final String ACTUALIZAR = "UPDATE medicamentos SET " +
-            "requiereReceta = ?, descripcion = ?, anioVencimiento = ?, precio = ?, formato = ? " +
+            "requiereReceta = ?, descripcion = ?, anioVencimiento = ?, precio = ? " +
             "WHERE id = ?";
 
-    private static final String ELIMINAR = "DELETE FROM medicamentos WHERE id = ?";
+    private static final String ELIMINAR = "DELETE FROM medicamentos WHERE id = ? ";
 
     private static final String BUSCAR_POR_ID = "SELECT "
-            + "id, requiereReceta, descripcion, anioVencimiento, precio, formato "
-            + "FROM medicamentos"
+            + "id, requiereReceta, descripcion, anioVencimiento, precio "
+            + "FROM medicamentos "
             +"WHERE id = ?";
 
 
@@ -104,7 +104,7 @@ public class FarmaciaDaoImpl implements FarmaciaDao{
                     ps.setString(2, med.getDescripcion());
                     ps.setLong(3, med.getAnioVencimiento());
                     ps.setDouble(4, med.getPrecio());
-                    ps.setString(5, "Comprimido");
+                    //ps.setString(6, "Comprimido");
                     ps.executeUpdate();
 
                 } else if (medicamento instanceof Jarabe) {
@@ -113,7 +113,7 @@ public class FarmaciaDaoImpl implements FarmaciaDao{
                     ps.setString(2, med.getDescripcion());
                     ps.setLong(3, med.getAnioVencimiento());
                     ps.setDouble(4, med.getPrecio());
-                    ps.setString(5, "Jarabe");
+                    //ps.setString(6, "Jarabe");
                     ps.executeUpdate();
                 }
             } catch (SQLException ex) {
@@ -129,22 +129,22 @@ public class FarmaciaDaoImpl implements FarmaciaDao{
             PreparedStatement ps = con.prepareStatement(ACTUALIZAR);
             if (medicamento instanceof Comprimido) {
                 Comprimido med = (Comprimido) medicamento;
-                ps.setBoolean(1, med.getRequiereReceta());
-                ps.setString(2, med.getDescripcion());
-                ps.setLong(3, med.getAnioVencimiento());
-                ps.setDouble(4, med.getPrecio());
-                ps.setString(5, "Comprimido");
-                ps.setLong(6, id);
+                ps.setBoolean(2, med.getRequiereReceta());
+                ps.setString(3, med.getDescripcion());
+                ps.setLong(4, med.getAnioVencimiento());
+                ps.setDouble(5, med.getPrecio());
+                ps.setString(6, "Comprimido");
+                ps.setLong(1, id);
                 ps.executeUpdate();
 
             } else if (medicamento instanceof Jarabe) {
                 Jarabe med = (Jarabe) medicamento;
-                ps.setBoolean(1, med.getRequiereReceta());
-                ps.setString(2, med.getDescripcion());
-                ps.setLong(3, med.getAnioVencimiento());
-                ps.setDouble(4, med.getPrecio());
-                ps.setString(5, "Jarabe");
-                ps.setLong(6, id);
+                ps.setBoolean(2, med.getRequiereReceta());
+                ps.setString(3, med.getDescripcion());
+                ps.setLong(4, med.getAnioVencimiento());
+                ps.setDouble(5, med.getPrecio());
+                ps.setString(6, "Jarabe");
+                ps.setLong(1, id);
                 ps.executeUpdate();
             }
 

@@ -84,7 +84,8 @@
         <columns>
             <TableColumn fx:id="columnaId" text="ID" />
             <TableColumn fx:id="columnaReceta" text="Receta" />
-            <TableColumn fx:id="columnaDescripción" text="Descripción" />
+<!--            <TableColumn fx:id="columnaTipo" text="Tipo" />-->
+            <TableColumn fx:id="columnaDescripcion" text="Descripción" />
             <TableColumn fx:id="columnaAnioVencimiento" text="Año de Vencimiento" />
             <TableColumn fx:id="columnaPrecio" text="Precio" />
         </columns>

@@ -22,9 +22,9 @@ public abstract class Medicamento {
         return id;
     }
     public void setId(Long id){
-        if (id == null|| id<=0){
-            throw new IllegalArgumentException("El id debe ser mayor a 0.");
-        }
+//        if (id == null|| id<=0){
+//            throw new IllegalArgumentException("El id debe ser mayor a 0.");
+//        }
         this.id = id;
     }
     public Boolean getRequiereReceta() {
