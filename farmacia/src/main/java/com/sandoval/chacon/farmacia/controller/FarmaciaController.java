@@ -85,9 +85,6 @@ public class FarmaciaController {
         cargarComboBoxTipoJarabes();
         cargarTabla();
 
-        botonActualizar.setDisable(true);
-        botonEliminar.setDisable(true);
-
         tablaMedicamentos.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
             if (seleccionado != null) {
                 try {
@@ -119,50 +116,43 @@ public class FarmaciaController {
     }
 
     private void cargarComboBoxTipoJarabes(){
-        comboTipoJArabe.setItems(FXCollections.observableArrayList("Frutilla",
-                "Naranja", "Cereza"));
+        comboTipoJArabe.setItems(FXCollections.observableArrayList(Jarabe.SABORES));
     }
 
     private void cargarTabla(){
-        columnaId.setCellValueFactory(dato ->
-                new SimpleLongProperty(dato.getValue().getId()).asObject()
-        );
-        columnaReceta.setCellValueFactory(dato ->
-                new SimpleStringProperty(dato.getValue().getRequiereReceta() ? "Sí" : "No")
-        );
-        columnaTipo.setCellValueFactory(dato ->
-                new SimpleStringProperty((dato.getValue() instanceof Comprimido) ? "Comprimido" : "Jarabe")
-        );
-        columnaDescripcion.setCellValueFactory(dato ->
-                new SimpleStringProperty(dato.getValue().getDescripcion())
-        );
-        columnaAnioVencimiento.setCellValueFactory(dato ->
-                new SimpleStringProperty(dato.getValue().getVencimiento())
-        );
-        columnaPrecio.setCellValueFactory(dato ->
-                new SimpleDoubleProperty(dato.getValue().getPrecio()).asObject()
-        );
+        columnaId.setCellValueFactory(dato -> new SimpleLongProperty(dato.getValue().getId()).asObject());
+
+        columnaReceta.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getRequiereReceta() ? "Sí" : "No"));
+
+        columnaTipo.setCellValueFactory(dato -> new SimpleStringProperty((dato.getValue() instanceof Comprimido) ? "Comprimido" : "Jarabe"));
+
+        columnaDescripcion.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getDescripcion()));
+
+        columnaAnioVencimiento.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getVencimiento()));
+
+        columnaPrecio.setCellValueFactory(dato -> new SimpleDoubleProperty(dato.getValue().getPrecio()).asObject());
+
         columnaRecubierto.setCellValueFactory(dato -> {
-            if (dato.getValue() instanceof Comprimido c) {
-                return new SimpleStringProperty(c.getEsRecubierto() ? "Sí" : "No");
+            if (dato.getValue() instanceof Comprimido comprimido) {
+                return new SimpleStringProperty(comprimido.getEsRecubierto() ? "Sí" : "No");
             }
             return new SimpleStringProperty("-");
         });
         columnaTipoComprimido.setCellValueFactory(dato -> {
-            if (dato.getValue() instanceof Comprimido c) {
-                return new SimpleStringProperty(c.getTipoComprimido());
+            if (dato.getValue() instanceof Comprimido comprimido) {
+                return new SimpleStringProperty(comprimido.getTipoComprimido());
             }
             return new SimpleStringProperty("-");
         });
         columnaPediatrico.setCellValueFactory(dato -> {
-            if (dato.getValue() instanceof Jarabe j) {
-                return new SimpleStringProperty(j.getEsPediatrico() ? "Sí" : "No");
+            if (dato.getValue() instanceof Jarabe jarabe) {
+                return new SimpleStringProperty(jarabe.getEsPediatrico() ? "Sí" : "No");
             }
             return new SimpleStringProperty("-");
         });
         columnaSabor.setCellValueFactory(dato -> {
-            if (dato.getValue() instanceof Jarabe j) {
-                return new SimpleStringProperty(j.getSabor());
+            if (dato.getValue() instanceof Jarabe jarabe) {
+                return new SimpleStringProperty(jarabe.getSabor());
             }
             return new SimpleStringProperty("-");
         });
@@ -336,22 +326,22 @@ public class FarmaciaController {
         return alerta.showAndWait().orElse(ButtonType.NO) == ButtonType.YES;
     }
 
-    private void cargarFormulario(Medicamento m) {
-        checkReceta.setSelected(m.getRequiereReceta());
-        txtDescripcion.setText(m.getDescripcion());
-        txtAnioVencimiento.setText(String.valueOf(m.getAnioVencimiento()));
-        txtPrecio.setText(String.valueOf(m.getPrecio()));
+    private void cargarFormulario(Medicamento medicamento) {
+        checkReceta.setSelected(medicamento.getRequiereReceta());
+        txtDescripcion.setText(medicamento.getDescripcion());
+        txtAnioVencimiento.setText(String.valueOf(medicamento.getAnioVencimiento()));
+        txtPrecio.setText(String.valueOf(medicamento.getPrecio()));
 
-        if (m instanceof Comprimido c) {
+        if (medicamento instanceof Comprimido c) {
             comboTipoMedicamento.setValue("Comprimido");
             checkRecubierto.setSelected(c.getEsRecubierto());
             comboTipoComprimido.setValue(c.getTipoComprimido());
             checkPediatrico.setSelected(false);
             comboTipoJArabe.setValue(null);
-        } else if (m instanceof Jarabe j) {
+        } else if (medicamento instanceof Jarabe jarabe) {
             comboTipoMedicamento.setValue("Jarabe");
-            checkPediatrico.setSelected(j.getEsPediatrico());
-            comboTipoJArabe.setValue(j.getSabor());
+            checkPediatrico.setSelected(jarabe.getEsPediatrico());
+            comboTipoJArabe.setValue(jarabe.getSabor());
             checkRecubierto.setSelected(false);
             comboTipoComprimido.setValue(null);
         }

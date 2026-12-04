@@ -6,7 +6,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class ConexionDB {
-    private static final String URL = "jdbc:oracle:thin:@//localhost:1526/FREEPDB1";
+    private static final String URL = "jdbc:oracle:thin:@//localhost:1522/FREEPDB1";
     private static final String USER = "system";
     private static final String PASS = "TuPassword123";
 
