@@ -6,7 +6,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class ConexionDB {
-    private static final String URL = "jdbc:oracle:thin:@//localhost:1522/FREEPDB1";
+    private static final String URL = "jdbc:oracle:thin:@//localhost:1524/FREEPDB1";
     private static final String USER = "system";
     private static final String PASS = "TuPassword123";
 
@@ -23,7 +23,7 @@ public class ConexionDB {
             crearTablaMedicamentos();
             //eliminarTablaMedicamentos();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar");
+            System.out.println("Error al conectar:"+ex.getMessage());
         }
     }
     private static void crearTablaMedicamentos() {

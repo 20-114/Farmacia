@@ -69,6 +69,8 @@ public class FarmaciaController {
     public TableColumn<Medicamento, String> columnaPediatrico;
     @FXML
     public TableColumn<Medicamento, String> columnaSabor;
+    @FXML
+    public Button botonBuscarRegistro;
 
     private Medicamento medicamentoSeleccionado = null;
     private final FarmaciaRepositoryImpl repository;
@@ -93,6 +95,7 @@ public class FarmaciaController {
                     cargarFormulario(medicamentoSeleccionado);
                     botonActualizar.setDisable(false);
                     botonEliminar.setDisable(false);
+                    botonBuscarRegistro.setDisable(false);
                 } catch (FarmaciaDaoException e) {
                     mostrarError("Error al cargar el medicamento: " + e.getMessage());
                 }
@@ -322,7 +325,8 @@ public class FarmaciaController {
         }
     }
 
-    private boolean confirmar(String mensaje) {Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, mensaje, ButtonType.YES, ButtonType.NO);
+    private boolean confirmar(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, mensaje, ButtonType.YES, ButtonType.NO);
         return alerta.showAndWait().orElse(ButtonType.NO) == ButtonType.YES;
     }
 
@@ -363,4 +367,39 @@ public class FarmaciaController {
         botonEliminar.setDisable(true);
     }
 
+    public void onBuscarRegistro(MouseEvent mouseEvent) {
+        if (medicamentoSeleccionado == null){
+            mostrarError("Seleccione un medicamento de la tabla.");
+            return;
+        }
+        Medicamento medicamento = repository.obtenerMedicamentoPorId(medicamentoSeleccionado.getId());
+        mostrarRegistro(medicamento);
+
+    }
+
+    public void mostrarRegistro(Medicamento medicamento){
+        StringBuilder mensaje = new StringBuilder(
+                "========================="+
+                "\n------Registro del medicamento:------"+
+                "\n========================="+
+                "\nID: "+medicamento.getId().toString() +
+                "\n¿Requiere receta?: "+(medicamento.getRequiereReceta()? "SI":"NO")+
+                "\nDescripción: "+medicamento.getDescripcion()+
+                "\nAño de vencimiento: "+medicamento.getAnioVencimiento()+
+                "\nPrecio: "+medicamento.getPrecio());
+
+        if (medicamento instanceof Comprimido){
+            mensaje.append("\n¿Es recubierto?: ");
+            mensaje.append(((Comprimido) medicamento).getEsRecubierto()?"SI":"NO");
+            mensaje.append("\nTipo de comprimido: ");
+            mensaje.append(((Comprimido) medicamento).getTipoComprimido());
+        } else if (medicamento instanceof Jarabe) {
+            mensaje.append("\n¿Es pediatrico?: ");
+            mensaje.append(((Jarabe) medicamento).getEsPediatrico() ? "SI" : "NO");
+            mensaje.append("\nSabor: ");
+            mensaje.append(((Jarabe) medicamento).getSabor());
+        }
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION, mensaje.toString());
+        alerta.show();
+    }
 }

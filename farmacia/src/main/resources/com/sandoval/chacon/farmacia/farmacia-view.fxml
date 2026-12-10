@@ -73,6 +73,7 @@
             <Button fx:id="botonAgregar" onMouseClicked="#onAgregarMedicamento" text="Agregar" />
             <Button fx:id="botonActualizar" disable="true" onMouseClicked="#onActualizarMedicamento" text="Actualizar" />
             <Button fx:id="botonEliminar" disable="true" onMouseClicked="#onEliminarMedicamento" text="Eliminar" />
+            <Button fx:id="botonBuscarRegistro" disable="true" onMouseClicked="#onBuscarRegistro" text="Buscar Registro" />
             <padding>
                 <Insets top="7.0" />
             </padding>
