@@ -2,6 +2,7 @@ package com.sandoval.chacon.farmacia.controller;
 
 import com.sandoval.chacon.farmacia.dao.FarmaciaDaoException;
 import com.sandoval.chacon.farmacia.model.Comprimido;
+import com.sandoval.chacon.farmacia.model.Inyectable;
 import com.sandoval.chacon.farmacia.model.Jarabe;
 import com.sandoval.chacon.farmacia.model.Medicamento;
 import com.sandoval.chacon.farmacia.repository.FarmaciaRepositoryImpl;
@@ -17,6 +18,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 
 import java.time.Year;
+import java.util.List;
 
 public class FarmaciaController {
     @FXML
@@ -60,6 +62,18 @@ public class FarmaciaController {
     @FXML
     public ComboBox<String> comboTipoJArabe;
     @FXML
+    public Button botonBuscarRegistro;
+    @FXML
+    public HBox hboxInyectable;
+    @FXML
+    public TextField txtViaAdministracion;
+    @FXML
+    public CheckBox checkRefrigeracion;
+    @FXML
+    public TextField txtAmpollas;
+    @FXML
+    public TextField txtVolumen;
+    @FXML
     public TableColumn<Medicamento, String> columnaTipo;
     @FXML
     public TableColumn<Medicamento, String> columnaRecubierto;
@@ -70,7 +84,16 @@ public class FarmaciaController {
     @FXML
     public TableColumn<Medicamento, String> columnaSabor;
     @FXML
-    public Button botonBuscarRegistro;
+    public TableColumn<Medicamento, String> columnaVia;
+    @FXML
+    public TableColumn<Medicamento, String> columnaRefrigeracion;
+    @FXML
+    public TableColumn<Medicamento, String> columnaAmpollas;
+    @FXML
+    public TableColumn<Medicamento, String> columnaVolumen;
+
+    private static final List<String> TIPOS_MEDICAMENTO = List.of("Comprimido","Jarabe","Inyectable");
+    private static final String ESTILO_ERROR = "-fx-border-color: #c62828; -fx-border-width: 1.5;";
 
     private Medicamento medicamentoSeleccionado = null;
     private final FarmaciaRepositoryImpl repository;
@@ -104,12 +127,14 @@ public class FarmaciaController {
     };
 
     private void cargarComboBoxTipo(){
-        comboTipoMedicamento.setItems(FXCollections.observableArrayList("Comprimido", "Jarabe"));
+        comboTipoMedicamento.setItems(FXCollections.observableArrayList(TIPOS_MEDICAMENTO));
         comboTipoMedicamento.valueProperty().addListener((obs, anterior, actual) -> {
             boolean esComprimido = "Comprimido".equals(actual);
             boolean esJarabe = "Jarabe".equals(actual);
+            boolean esInyectable = "Inyectable".equals(actual);
             hboxComprimidos.setDisable(!esComprimido);
             hboxJarabe.setDisable(!esJarabe);
+            hboxInyectable.setDisable(!esInyectable);
         });
         comboTipoMedicamento.getSelectionModel().selectFirst();
     }
@@ -122,19 +147,65 @@ public class FarmaciaController {
         comboTipoJArabe.setItems(FXCollections.observableArrayList(Jarabe.SABORES));
     }
 
+//    private void cargarTabla(){
+//        columnaId.setCellValueFactory(dato -> new SimpleLongProperty(dato.getValue().getId()).asObject());
+//
+//        columnaReceta.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getRequiereReceta() ? "Sí" : "No"));
+//
+//        columnaTipo.setCellValueFactory(dato -> new SimpleStringProperty((dato.getValue() instanceof Comprimido) ? "Comprimido" : "Jarabe"));
+//
+//        columnaDescripcion.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getDescripcion()));
+//
+//        columnaAnioVencimiento.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getVencimiento()));
+//
+//        columnaPrecio.setCellValueFactory(dato -> new SimpleDoubleProperty(dato.getValue().getPrecio()).asObject());
+//
+//        columnaRecubierto.setCellValueFactory(dato -> {
+//            if (dato.getValue() instanceof Comprimido comprimido) {
+//                return new SimpleStringProperty(comprimido.getEsRecubierto() ? "Sí" : "No");
+//            }
+//            return new SimpleStringProperty("-");
+//        });
+//        columnaTipoComprimido.setCellValueFactory(dato -> {
+//            if (dato.getValue() instanceof Comprimido comprimido) {
+//                return new SimpleStringProperty(comprimido.getTipoComprimido());
+//            }
+//            return new SimpleStringProperty("-");
+//        });
+//        columnaPediatrico.setCellValueFactory(dato -> {
+//            if (dato.getValue() instanceof Jarabe jarabe) {
+//                return new SimpleStringProperty(jarabe.getEsPediatrico() ? "Sí" : "No");
+//            }
+//            return new SimpleStringProperty("-");
+//        });
+//        columnaSabor.setCellValueFactory(dato -> {
+//            if (dato.getValue() instanceof Jarabe jarabe) {
+//                return new SimpleStringProperty(jarabe.getSabor());
+//            }
+//            return new SimpleStringProperty("-");
+//        });
+//        try {
+//            listaObservable = FXCollections.observableArrayList(repository.listarMedicamentos());
+//            tablaMedicamentos.setItems(listaObservable);
+//        } catch (FarmaciaDaoException e) {
+//            mostrarError("Error al listar medicamentos: " + e.getMessage());
+//        }
+//
+//    }
+
     private void cargarTabla(){
         columnaId.setCellValueFactory(dato -> new SimpleLongProperty(dato.getValue().getId()).asObject());
-
         columnaReceta.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getRequiereReceta() ? "Sí" : "No"));
-
-        columnaTipo.setCellValueFactory(dato -> new SimpleStringProperty((dato.getValue() instanceof Comprimido) ? "Comprimido" : "Jarabe"));
-
+//        columnaTipo.setCellValueFactory(dato -> {Medicamento medicamento = dato.getValue();
+//            String tipo = (medicamento instanceof Comprimido) ? "Comprimido" : (medicamento instanceof Jarabe) ? "Jarabe" : "Inyectable";
+//            return new SimpleStringProperty(tipo);
+//        });
+        columnaTipo.setCellValueFactory(dato -> new SimpleStringProperty(
+                (dato.getValue() instanceof Comprimido) ? "Comprimido" :
+                        (dato.getValue() instanceof Jarabe) ? "Jarabe" : "Inyectable"));
         columnaDescripcion.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getDescripcion()));
-
         columnaAnioVencimiento.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getVencimiento()));
-
         columnaPrecio.setCellValueFactory(dato -> new SimpleDoubleProperty(dato.getValue().getPrecio()).asObject());
-
         columnaRecubierto.setCellValueFactory(dato -> {
             if (dato.getValue() instanceof Comprimido comprimido) {
                 return new SimpleStringProperty(comprimido.getEsRecubierto() ? "Sí" : "No");
@@ -159,6 +230,30 @@ public class FarmaciaController {
             }
             return new SimpleStringProperty("-");
         });
+        columnaVia.setCellValueFactory(dato -> {
+            if (dato.getValue() instanceof Inyectable inyectable) {
+                return new SimpleStringProperty(inyectable.getViaAdministracion());
+            }
+            return new SimpleStringProperty("-");
+        });
+        columnaRefrigeracion.setCellValueFactory(dato -> {
+            if (dato.getValue() instanceof Inyectable inyectable) {
+                return new SimpleStringProperty(inyectable.getRequiereRefrigeracion() ? "Sí" : "No");
+            }
+            return new SimpleStringProperty("-");
+        });
+        columnaAmpollas.setCellValueFactory(dato -> {
+            if (dato.getValue() instanceof Inyectable inyectable) {
+                return new SimpleStringProperty(String.valueOf(inyectable.getAmpollasPorCaja()));
+            }
+            return new SimpleStringProperty("-");
+        });
+        columnaVolumen.setCellValueFactory(dato -> {
+            if (dato.getValue() instanceof Inyectable inyectable){
+                return new SimpleStringProperty(inyectable.getVolumenMl()+ " ml");
+            }
+            return new SimpleStringProperty("-");
+        });
         try {
             listaObservable = FXCollections.observableArrayList(repository.listarMedicamentos());
             tablaMedicamentos.setItems(listaObservable);
@@ -166,7 +261,9 @@ public class FarmaciaController {
             mostrarError("Error al listar medicamentos: " + e.getMessage());
         }
 
+
     }
+
 
     public void onAgregarMedicamento() {
         String error = validarFormulario();
@@ -225,70 +322,148 @@ public class FarmaciaController {
         }
     }
 
-    public void onSeleccionarMedicamento(MouseEvent mouseEvent) {
-        Medicamento seleccionado = tablaMedicamentos.getSelectionModel().getSelectedItem();
-        if (seleccionado != null) {
-            medicamentoSeleccionado = seleccionado;
-            cargarFormulario(seleccionado);
-            botonActualizar.setDisable(false);
-            botonEliminar.setDisable(false);
-        }
-    }
+//    public void onSeleccionarMedicamento(MouseEvent mouseEvent) {
+//        Medicamento seleccionado = tablaMedicamentos.getSelectionModel().getSelectedItem();
+//        if (seleccionado != null) {
+//            medicamentoSeleccionado = seleccionado;
+//            cargarFormulario(seleccionado);
+//            botonActualizar.setDisable(false);
+//            botonEliminar.setDisable(false);
+//        }
+//    }
 
     private void mostrarError(String mensaje) {
         new Alert(Alert.AlertType.ERROR, mensaje).showAndWait();
     }
 
-
-
     private void mostrarInfo(String mensaje) {
         new Alert(Alert.AlertType.INFORMATION, mensaje).showAndWait();
     }
 
+    private String fallo(Control campo,String mensaje) {
+        campo.setStyle(ESTILO_ERROR);
+        campo.requestFocus();
+        return mensaje;
+    }
 
+    private void limpiarEstilosError() {
+        Control[] campos = {comboTipoMedicamento, txtDescripcion, txtAnioVencimiento, txtPrecio,
+                comboTipoComprimido, comboTipoJArabe,
+                txtViaAdministracion, txtAmpollas, txtVolumen};
+        for (Control c : campos ){
+            c.setStyle("");
+        }
+    }
+
+//    private String validarFormulario() {
+//        String tipo = comboTipoMedicamento.getValue();
+//        if (tipo == null || (!"Comprimido".equals(tipo) && !"Jarabe".equals(tipo))) {
+//            return "Seleccione el tipo de medicamento (Comprimido o Jarabe).";
+//        }
+//        if (txtDescripcion.getText() == null || txtDescripcion.getText().trim().isEmpty()) {
+//            return "La descripción es obligatoria.";
+//        }
+//        if (txtDescripcion.getText().trim().length() > 200) {
+//            return "La descripción no puede superar los 200 caracteres.";
+//        }
+//        try {
+//            int anio = Integer.parseInt(txtAnioVencimiento.getText().trim());
+//            if (anio < 2020) {
+//                return "El año de vencimiento debe ser mayor o igual a 2020.";
+//            }
+//        } catch (NumberFormatException e) {
+//            return "El año de vencimiento debe ser un número entero.";
+//        }
+//        try {
+//            double precio = Double.parseDouble(txtPrecio.getText().trim());
+//            if (precio <= 0) {
+//                return "El precio debe ser mayor a 0.";
+//            }
+//        } catch (NumberFormatException e) {
+//            return "El precio debe ser un número válido.";
+//        }
+//        if ("Comprimido".equals(tipo)) {
+//            String tipoComp = comboTipoComprimido.getValue();
+//            if (tipoComp == null || !Comprimido.TIPOS.contains(tipoComp)) {
+//                return "Seleccione un tipo de comprimido válido: " + Comprimido.TIPOS;
+//            }
+//        } else {
+//            String sabor = comboTipoJArabe.getValue();
+//            if (sabor == null || !Jarabe.SABORES.contains(sabor)) {
+//                return "Seleccione un sabor de jarabe válido: " + Jarabe.SABORES;
+//            }
+//        }
+//        return null;
+//
+//    }
 
     private String validarFormulario() {
+        limpiarEstilosError();
         String tipo = comboTipoMedicamento.getValue();
-        if (tipo == null || (!"Comprimido".equals(tipo) && !"Jarabe".equals(tipo))) {
-            return "Seleccione el tipo de medicamento (Comprimido o Jarabe).";
+        if (tipo == null || !TIPOS_MEDICAMENTO.contains(tipo)) {
+            return fallo(comboTipoMedicamento,
+                    "Seleccione el tipo de medicamento (Comprimido, Jarabe o Inyectable).");
         }
         if (txtDescripcion.getText() == null || txtDescripcion.getText().trim().isEmpty()) {
-            return "La descripción es obligatoria.";
+            return fallo(txtDescripcion,"La descripción es obligatoria");
         }
         if (txtDescripcion.getText().trim().length() > 200) {
-            return "La descripción no puede superar los 200 caracteres.";
+            return fallo(txtDescripcion,"La descripción no puede superar los 200 caracteres.");
         }
         try {
             int anio = Integer.parseInt(txtAnioVencimiento.getText().trim());
             if (anio < 2020) {
-                return "El año de vencimiento debe ser mayor o igual a 2020.";
+                return fallo(txtAnioVencimiento,"El año de vencimiento debe ser mayor o igual a 2020.");
             }
         } catch (NumberFormatException e) {
-            return "El año de vencimiento debe ser un número entero.";
+            return fallo(txtAnioVencimiento,"El año de vencimiento debe ser un número entero.");
         }
         try {
             double precio = Double.parseDouble(txtPrecio.getText().trim());
             if (precio <= 0) {
-                return "El precio debe ser mayor a 0.";
+                return fallo(txtPrecio,"El precio debe ser mayor a 0.");
             }
         } catch (NumberFormatException e) {
-            return "El precio debe ser un número válido.";
+            return fallo(txtPrecio,"El precio debe ser un número válido.");
         }
         if ("Comprimido".equals(tipo)) {
             String tipoComp = comboTipoComprimido.getValue();
             if (tipoComp == null || !Comprimido.TIPOS.contains(tipoComp)) {
-                return "Seleccione un tipo de comprimido válido: " + Comprimido.TIPOS;
+                return fallo(comboTipoComprimido,"Seleccione un tipo de comprimido válido:") + Comprimido.TIPOS;
             }
-        } else {
+        } else if("Jarabe".equals(tipo)){
             String sabor = comboTipoJArabe.getValue();
             if (sabor == null || !Jarabe.SABORES.contains(sabor)) {
-                return "Seleccione un sabor de jarabe válido: " + Jarabe.SABORES;
+                return fallo(comboTipoJArabe,"Seleccione un sabor de jarabe válido: ") + Jarabe.SABORES;
+            }
+        } else {
+            String via = txtViaAdministracion.getText() == null ? "" : txtViaAdministracion.getText().trim();
+            if (via.isEmpty()) {
+                return fallo(txtViaAdministracion,"La vía de administración es obligatoria.");
+            }
+            if (!via.matches("[\\p{L} ]{3,30}")) {
+                return fallo(txtViaAdministracion,
+                        "La vía de administración debe tener entre 3 y 30 caracteres (sin números ni símbolos).");
+            } try {
+                int ampollas = Integer.parseInt(txtAmpollas.getText().trim());
+                if (ampollas < 1 || ampollas > 100) {
+                    return fallo(txtAmpollas, "Las ampollas por caja deben estar entre 1 y 100.");
+                }
+            } catch(NumberFormatException e){
+                return fallo(txtAmpollas,"Las ampollas por caja deben ser un número entero.");
+            } try{
+                double volumen = Double.parseDouble(txtVolumen.getText().trim().replace(',', '.'));
+                if (volumen <=0 || volumen > 1000) {
+                    return fallo(txtVolumen, "El volumen debe ser mayor a 0 y máximo 1000 ml.");
+                }
+            } catch(NumberFormatException e){
+                return fallo(txtVolumen,"El volumen debe ser un número decimal válido (ej: 2.5).");
             }
         }
         return null;
 
-    }
 
+    }
 
 
     private Medicamento leerFormulario() {
@@ -309,7 +484,7 @@ public class FarmaciaController {
                     checkRecubierto.isSelected(),
                     comboTipoComprimido.getValue()
             );
-        } else {
+        } else if ("Jarabe".equals(comboTipoMedicamento.getValue())) {
             return new Jarabe(
                     id,
                     receta,
@@ -319,6 +494,19 @@ public class FarmaciaController {
                     checkPediatrico.isSelected(),
                     comboTipoJArabe.getValue()
             );
+        } else {
+            return new Inyectable(
+                    id,
+                    receta,
+                    descripcion,
+                    anio,
+                    precio,
+                    txtViaAdministracion.getText().trim(),
+                    checkRefrigeracion.isSelected(),
+                    Integer.parseInt(txtAmpollas.getText().trim()),
+                    Double.parseDouble(txtVolumen.getText().trim().replace(',', '.'))
+            );
+
         }
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -348,6 +536,16 @@ public class FarmaciaController {
             comboTipoJArabe.setValue(jarabe.getSabor());
             checkRecubierto.setSelected(false);
             comboTipoComprimido.setValue(null);
+        } else if(medicamento instanceof Inyectable inyectable){
+            comboTipoMedicamento.setValue("Inyectable");
+            txtViaAdministracion.setText(inyectable.getViaAdministracion());
+            checkRefrigeracion.setSelected(inyectable.getRequiereRefrigeracion());
+            txtAmpollas.setText(String.valueOf(inyectable.getAmpollasPorCaja()));
+            txtVolumen.setText(String.valueOf(inyectable.getVolumenMl()));
+            checkRecubierto.setSelected(false);
+            comboTipoComprimido.setValue(null);
+            checkPediatrico.setSelected(false);
+            comboTipoJArabe.setValue(null);
         }
     }
 
@@ -363,8 +561,13 @@ public class FarmaciaController {
         comboTipoJArabe.setValue(null);
         comboTipoMedicamento.getSelectionModel().selectFirst();
         tablaMedicamentos.getSelectionModel().clearSelection();
+        txtViaAdministracion.clear();
+        checkRefrigeracion.setSelected(false);
+        txtAmpollas.clear();
+        txtVolumen.clear();
         botonActualizar.setDisable(true);
         botonEliminar.setDisable(true);
+        botonBuscarRegistro.setDisable(true);
     }
 
     public void onBuscarRegistro(MouseEvent mouseEvent) {
@@ -388,16 +591,25 @@ public class FarmaciaController {
                 "\nAño de vencimiento: "+medicamento.getAnioVencimiento()+
                 "\nPrecio: "+medicamento.getPrecio());
 
-        if (medicamento instanceof Comprimido){
+        if (medicamento instanceof Comprimido med){
             mensaje.append("\n¿Es recubierto?: ");
-            mensaje.append(((Comprimido) medicamento).getEsRecubierto()?"SI":"NO");
+            mensaje.append(med.getEsRecubierto()?"SI":"NO");
             mensaje.append("\nTipo de comprimido: ");
-            mensaje.append(((Comprimido) medicamento).getTipoComprimido());
-        } else if (medicamento instanceof Jarabe) {
+            mensaje.append(med.getTipoComprimido());
+        } else if (medicamento instanceof Jarabe med) {
             mensaje.append("\n¿Es pediatrico?: ");
-            mensaje.append(((Jarabe) medicamento).getEsPediatrico() ? "SI" : "NO");
+            mensaje.append(med.getEsPediatrico() ? "SI" : "NO");
             mensaje.append("\nSabor: ");
-            mensaje.append(((Jarabe) medicamento).getSabor());
+            mensaje.append(med.getSabor());
+        } else if (medicamento instanceof Inyectable med){
+            mensaje.append("\nVía de administración: ");
+            mensaje.append(med.getViaAdministracion());
+            mensaje.append("\n¿Requiere refrigeración?: ");
+            mensaje.append(med.getRequiereRefrigeracion() ? "SI" : "NO");
+            mensaje.append("\nUnidades de ampollas por caja: ");
+            mensaje.append(med.getAmpollasPorCaja());
+            mensaje.append("\nVolumen: ");
+            mensaje.append(med.getVolumenMl() + "ml");
         }
         Alert alerta = new Alert(Alert.AlertType.INFORMATION, mensaje.toString());
         alerta.show();

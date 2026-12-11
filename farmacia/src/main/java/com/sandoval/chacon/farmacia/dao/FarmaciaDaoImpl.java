@@ -2,6 +2,7 @@ package com.sandoval.chacon.farmacia.dao;
 
 import com.sandoval.chacon.farmacia.database.ConexionDB;
 import com.sandoval.chacon.farmacia.model.Comprimido;
+import com.sandoval.chacon.farmacia.model.Inyectable;
 import com.sandoval.chacon.farmacia.model.Jarabe;
 import com.sandoval.chacon.farmacia.model.Medicamento;
 
@@ -12,20 +13,32 @@ import java.util.List;
 
 public class FarmaciaDaoImpl implements FarmaciaDao{
 
-    private static final String LISTAR = "SELECT id, requiereReceta, descripcion, anioVencimiento, precio, esPediatrico, sabor, esRecubierto, tipoComprimido "
+    private static final String LISTAR = "SELECT id, requiereReceta, descripcion, anioVencimiento, precio, " +
+            "esPediatrico, sabor, " +
+            "esRecubierto, tipoComprimido, " +
+            "viaAdministracion, requiereRefrigeracion, ampollasPorCaja, volumenMl "
             +"FROM medicamentos ";
 
-    private static final String CREAR = "INSERT INTO medicamentos(requiereReceta, descripcion, anioVencimiento, precio, esPediatrico, sabor, esRecubierto, tipoComprimido) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    private static final String CREAR = "INSERT INTO medicamentos(requiereReceta, descripcion, anioVencimiento, precio, " +
+            "esPediatrico, sabor, " +
+            "esRecubierto, tipoComprimido," +
+            "viaAdministracion, requiereRefrigeracion, ampollasPorCaja, volumenMl) " +
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?,?,?,?,?)";
 
     private static final String ACTUALIZAR = "UPDATE medicamentos SET " +
-            "requiereReceta = ?, descripcion = ?, anioVencimiento = ?, precio = ?, esPediatrico = ?, sabor = ?, esRecubierto = ?, tipoComprimido = ? " +
+            "requiereReceta = ?, descripcion = ?, anioVencimiento = ?, precio = ?, " +
+            "esPediatrico = ?, sabor = ?, " +
+            "esRecubierto = ?, tipoComprimido = ?, " +
+            "viaAdministracion = ?, requiereRefrigeracion = ?, ampollasPorCaja = ?, volumenMl = ?" +
             "WHERE id = ?";
 
     private static final String ELIMINAR = "DELETE FROM medicamentos WHERE id = ? ";
 
     private static final String BUSCAR_POR_ID = "SELECT "
-            + "id, requiereReceta, descripcion, anioVencimiento, precio, esPediatrico, sabor, esRecubierto, tipoComprimido  "
+            + "id, requiereReceta, descripcion, anioVencimiento, precio, " +
+            "esPediatrico, sabor, " +
+            "esRecubierto, tipoComprimido," +
+            "viaAdministracion, requiereRefrigeracion, ampollasPorCaja, volumenMl "
             + "FROM medicamentos "
             +"WHERE id = ?";
 
@@ -81,7 +94,7 @@ public class FarmaciaDaoImpl implements FarmaciaDao{
              PreparedStatement ps = con.prepareStatement(ACTUALIZAR)) {
 
             asignarParametros(ps, medicamento);
-            ps.setLong(9, id);
+            ps.setLong(13, id);
             ps.executeUpdate();
         } catch (SQLException ex) {
             throw new FarmaciaDaoException("Error SQL: " + ex.getMessage());
@@ -112,9 +125,17 @@ public class FarmaciaDaoImpl implements FarmaciaDao{
             Boolean esRecubierto = rs.getBoolean("esRecubierto");
             return new Comprimido(id, receta, descripcion, anioVencimiento, precio, esRecubierto, tipoComprimido);
         } else {
-            Boolean esPediatrico = rs.getBoolean("esPediatrico");
             String sabor = rs.getString("sabor");
-            return new Jarabe(id, receta, descripcion, anioVencimiento, precio, esPediatrico, sabor);
+            if (sabor != null && !sabor.equals("null")){
+                Boolean esPediatrico = rs.getBoolean("esPediatrico");
+                return new Jarabe(id, receta, descripcion, anioVencimiento, precio, esPediatrico, sabor);
+            } else {
+                String viaAdministracion = rs.getString("viaAdministracion");
+                Boolean requiereRefrigeracion = rs.getBoolean("requiereRefrigeracion");
+                int ampollasPorCaja = rs.getInt("ampollasPorCaja");
+                Double volumenMl = rs.getDouble("volumenMl");
+                return new Inyectable(id, receta, descripcion, anioVencimiento, precio, viaAdministracion, requiereRefrigeracion, ampollasPorCaja, volumenMl);
+            }
         }
     }
 
@@ -129,11 +150,28 @@ public class FarmaciaDaoImpl implements FarmaciaDao{
             ps.setNull(6, Types.VARCHAR);
             ps.setBoolean(7, med.getEsRecubierto());
             ps.setString(8, med.getTipoComprimido());
+            ps.setNull(9, Types.VARCHAR);
+            ps.setNull(10, Types.BOOLEAN);
+            ps.setNull(11, Types.NUMERIC);
+            ps.setNull(12, Types.DOUBLE);
         } else if (medicamento instanceof Jarabe med) {
             ps.setBoolean(5, med.getEsPediatrico());
             ps.setString(6, med.getSabor());
             ps.setNull(7, Types.BOOLEAN);
             ps.setNull(8, Types.VARCHAR);
+            ps.setNull(9, Types.VARCHAR);
+            ps.setNull(10, Types.BOOLEAN);
+            ps.setNull(11, Types.NUMERIC);
+            ps.setNull(12, Types.DOUBLE);
+        } else if (medicamento instanceof Inyectable med){
+            ps.setNull(5, Types.BOOLEAN);
+            ps.setNull(6, Types.VARCHAR);
+            ps.setNull(7, Types.BOOLEAN);
+            ps.setNull(8, Types.VARCHAR);
+            ps.setString(9, med.getViaAdministracion());
+            ps.setBoolean(10, med.getRequiereRefrigeracion());
+            ps.setInt(11, med.getAmpollasPorCaja());
+            ps.setDouble(12, med.getVolumenMl());
         }
     }
 

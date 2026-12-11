@@ -37,7 +37,11 @@ public class ConexionDB {
                         + "esPediatrico BOOLEAN DEFAULT FALSE, "
                         + "sabor VARCHAR2(15), "
                         + "esRecubierto BOOLEAN DEFAULT FALSE, "
-                        + "tipoComprimido VARCHAR2(20) "
+                        + "tipoComprimido VARCHAR2(20), "
+                        + "viaAdministracion VARCHAR2(30), "
+                        + "requiereRefrigeracion BOOLEAN DEFAULT FALSE, "
+                        + "ampollasPorCaja NUMBER, "
+                        + "volumenMl NUMBER"
                         + ")";
         try (
                 Connection con = ConexionDB.obtenerConexion();
