@@ -9,14 +9,28 @@ Farmacia que controla sus medicamentos, detalle de cada uno y vencimientos.
  - precio (Double)
  - vencimiento -> generado mediante metodo [Vencido, Por vencer, Vigente]
  
+Ruta: farmacia/src/main/java/com/sandoval/chacon/farmacia/model/Medicamento.java
 
 ### Los Comprimidos (ClaseHija) contienen los siguientes campos:
  -  esRecubierto (Boolean)
  -  tipoComprimido (String) [Analgésico, Antibiótico, Antihistamínico]
 
+Ruta: farmacia/src/main/java/com/sandoval/chacon/farmacia/model/Comprimido.java
+
 ### Los Jarabes (ClaseHija) contienen los siguientes campos:
  -  esPediatrico (Boolean)
  -  sabor (String) [Frutilla, Naranja, Cereza]
+
+Ruta: farmacia/src/main/java/com/sandoval/chacon/farmacia/model/Jarabe.java
+
+### Los Inyectable (ClaseHija) contienen los siguientes campos:
+ - viaAdministracion (String)
+ - requiereRefrigeracion (Boolean)
+ - ampollasPorCaja (int)
+ - volumenMl (Double)
+
+Ruta: farmacia/src/main/java/com/sandoval/chacon/farmacia/model/Inyectable.java
+
 
 ## Solución del Sistema:
 El sistema se encarga de gestionar el inventario de los tipos de medicamentos que 
@@ -42,7 +56,7 @@ Control de bases de datos Oracle: **ojbdc**
 (lo puedes hacer desde un IDE como VSCode o el mismo Intelij IDEA).
    - Ruta docker-compose.yml: farmacia/docker-compose.yml
 3. Comprobar conexión desde la clase ConexionDB con su metodo de 
-prueba main que tambien podra crear o eliminar una tabla.
+prueba main que tambien podra crear o eliminar una tabla con los metodos correspondientes.
    - Ruta ConexionDB: farmacia/src/main/java/com/sandoval/chacon/farmacia/database/ConexionDB.java
    - En caso de exito la consola imprimira un mensaje de "Exito al conectar" y "Error al conectar: [ERROR]" en 
    caso de fracaso.
