@@ -21,6 +21,7 @@ import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -547,5 +548,22 @@ public class FarmaciaController {
         } catch (Exception e) {
             mostrarError(I18nManager.get("err.cargar_vista", e.getMessage()));
         }
+    }
+
+    public List<String> obtenrTiposSaborJarabe(){
+        List<String> sabores = List.of(
+                I18nManager.get("sabor.jarabe.frutilla"),
+                I18nManager.get("sabor.jarabe.naranja"),
+                I18nManager.get("sabor.jarabe.cereza")
+        );
+        return sabores;
+    }
+    public List<String> obtenrTiposComprimidos(){
+        List<String> tiposComprimidos = List.of(
+                I18nManager.get("tipo.comprimido.analgesico"),
+                I18nManager.get("tipo.comprimido.antibiotico"),
+                I18nManager.get("tipo.comprimido.antihistaminico")
+        );
+        return tiposComprimidos;
     }
 }
