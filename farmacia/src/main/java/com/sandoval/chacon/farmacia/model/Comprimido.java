@@ -31,7 +31,7 @@ public class Comprimido extends Medicamento{
     }
     public void setEsRecubierto(Boolean esRecubierto){
         if(esRecubierto==null){
-            throw new IllegalArgumentException("Debe indicar si es recubierto.");
+            throw new IllegalArgumentException("err.comprimido.recubierto_nulo");
         }
         this.esRecubierto = esRecubierto;
     }
@@ -40,7 +40,7 @@ public class Comprimido extends Medicamento{
     }
     public void setTipoComprimido(String tipoComprimido){
         if(tipoComprimido==null||!TIPOS.contains(tipoComprimido)){
-            throw new IllegalArgumentException("Tipo de comprimido no valido. Opciones posibles:"+ TIPOS);
+            throw new IllegalArgumentException("err.comprimido.tipo_invalido"+ TIPOS);
         }
         this.tipoComprimido = tipoComprimido;
     }

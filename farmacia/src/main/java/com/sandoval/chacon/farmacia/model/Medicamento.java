@@ -32,7 +32,7 @@ public abstract class Medicamento {
     }
     public void setRequiereReceta(Boolean requiereReceta){
         if (requiereReceta==null){
-            throw new IllegalArgumentException("Debe indicar si requiere receta.");
+            throw new IllegalArgumentException("err.receta.nulo");
         }
         this.requiereReceta = requiereReceta;
     }
@@ -41,7 +41,7 @@ public abstract class Medicamento {
     }
     public void setDescripcion(String descripcion){
         if(descripcion == null|| descripcion.trim().isEmpty() || descripcion.length() > 200){
-            throw new IllegalArgumentException("La descripción no puede quedar vacía. Máximo 200 caracteres");
+            throw new IllegalArgumentException("err.descripcion.vacia");
         }
         this.descripcion = descripcion;
     }
@@ -50,7 +50,7 @@ public abstract class Medicamento {
     }
     public void setAnioVencimiento(int anioVencimiento){
         if(anioVencimiento < 2020){
-            throw new IllegalArgumentException("El año de vencimiento debe ser mayor a 2020");
+            throw new IllegalArgumentException("err.anio.rango");
         }
         this.anioVencimiento = anioVencimiento;
     }
@@ -59,18 +59,18 @@ public abstract class Medicamento {
     }
     public void setPrecio(Double precio) {
         if(precio==null||precio<=0){
-            throw new IllegalArgumentException("El precio debe ser mayor a 0.");
+            throw new IllegalArgumentException("err.precio.rango");
         }
         this.precio = precio;
     }
     public String getVencimiento() {
         int anioActual = Year.now().getValue();
         if (anioVencimiento<anioActual){
-            return "Vencido";
+            return "estado.vencido";
         }else if (anioVencimiento==anioActual){
-            return "Por vencer";
+            return "estado.por_vencer";
         }else{
-            return "Vigente";
+            return "estado.vigente";
         }
     }
     @Override

@@ -25,11 +25,11 @@ public class Inyectable extends Medicamento{
     }
     public void setViaAdministracion(String viaAdministracion){
         if(viaAdministracion==null|| viaAdministracion.trim().isEmpty()){
-            throw new IllegalArgumentException("Debe tener alguna vía de administración.");
+            throw new IllegalArgumentException("err.inyectable.via_vacia");
         }
         String via = viaAdministracion.trim();
         if (!via.matches("[\\p{L} ]{3,30}")){
-            throw new IllegalArgumentException("La vía de administración debe tener entre 3 y 30 letras(sin numeros ni símbolos)");
+            throw new IllegalArgumentException("err.inyectable.via_formato");
         }
         this.viaAdministracion = via;
     }
@@ -39,7 +39,7 @@ public class Inyectable extends Medicamento{
 
     public void setRequiereRefrigeracion(Boolean requiereRefrigeracion){
         if(requiereRefrigeracion==null){
-            throw new IllegalArgumentException("Debe indicar si requiere refrigeración.");
+            throw new IllegalArgumentException("err.inyectable.refrigeracion_nulo");
         }
         this.requiereRefrigeracion = requiereRefrigeracion;
     }
@@ -50,7 +50,7 @@ public class Inyectable extends Medicamento{
 
     public void setAmpollasPorCaja(int ampollasPorCaja){
         if(ampollasPorCaja<1 || ampollasPorCaja>100){
-            throw new IllegalArgumentException(("Las ampollas por caja deben estar entre el 1 y el 100."));
+            throw new IllegalArgumentException(("err.inyectable.ampollas_rango"));
         }
         this.ampollasPorCaja = ampollasPorCaja;
     }
@@ -61,7 +61,7 @@ public class Inyectable extends Medicamento{
 
     public void setVolumenMl(Double volumenMl){
         if(volumenMl==null || volumenMl.isNaN()||volumenMl<=0||volumenMl>1000){
-            throw new IllegalArgumentException("El volúmen debe ser mayor que 0 e inferior a 1000ml.");
+            throw new IllegalArgumentException("err.inyectable.volumen_rango");
         }
         this.volumenMl = volumenMl;
     }

@@ -11,14 +11,13 @@
     </padding>
 
     <VBox>
-        <ComboBox fx:id="comboTipoMedicamento" promptText="Selecciona el tipo" />
+        <ComboBox fx:id="comboTipoMedicamento" promptText="%form.tipo_medicamento.prompt" />
         <HBox>
-
             <VBox spacing="17">
-                <Text text="¿Requiere receta?:" />
-                <Text text="Descripción:" />
-                <Text text="Año de vencimiento:" />
-                <Text text="Precio:" />
+                <Text text="%form.receta" />
+                <Text text="%form.descripcion" />
+                <Text text="%form.anio_vencimiento" />
+                <Text text="%form.precio" />
             <padding>
                <Insets right="4.0" />
             </padding>
@@ -37,8 +36,8 @@
             <VBox>
                 <HBox fx:id="hboxComprimidos" disable="true">
                     <VBox spacing="10">
-                        <Text text="¿Es recubierto?:" />
-                        <ComboBox fx:id="comboTipoComprimido" promptText="Tipo de Comprimido:" />
+                        <Text text="%form.comprimido.recubierto" />
+                        <ComboBox fx:id="comboTipoComprimido" promptText="%form.comprimido.tipo.prompt" />
                     </VBox>
                     <VBox>
                         <CheckBox fx:id="checkRecubierto" />
@@ -49,8 +48,8 @@
                 </HBox>
                 <HBox fx:id="hboxJarabe" disable="true">
                     <VBox spacing="10">
-                        <Text text="¿Es pediatrico?:" />
-                        <ComboBox fx:id="comboTipoJArabe" promptText="Sabor Jarabe:" />
+                        <Text text="%form.jarabe.pediatrico" />
+                        <ComboBox fx:id="comboTipoJArabe" promptText="%form.jarabe.sabor.prompt" />
                   <HBox.margin>
                      <Insets top="10.0" />
                   </HBox.margin>
@@ -67,20 +66,30 @@
                 </HBox>
                 <HBox fx:id="hboxInyectable" disable="true">
                     <GridPane hgap="8.0" vgap="8.0">
-                        <Text text="Vía de administración:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <TextField fx:id="txtViaAdministracion" promptText="Ej: Intramuscular" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Text text="%form.inyectable.via" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtViaAdministracion" promptText="%form.inyectable.via.prompt" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
 
-                        <Text text="¿Requiere refrigeración?:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Text text="%form.inyectable.refrigeracion" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                         <CheckBox fx:id="checkRefrigeracion" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
 
-                        <Text text="Ampollas por caja:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                        <TextField fx:id="txtAmpollas" promptText="1 - 100" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Text text="%form.inyectable.ampollas" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtAmpollas" promptText="%form.inyectable.ampollas.prompt" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
 
-                        <Text text="Volumen (ml):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                        <TextField fx:id="txtVolumen" promptText="Ej: 2.5" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Text text="%form.inyectable.volumen" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtVolumen" promptText="%form.inyectable.volumen.prompt" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <columnConstraints>
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                  </columnConstraints>
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
                     </GridPane>
                     <HBox.margin>
                         <Insets top="10.0" />
@@ -88,14 +97,18 @@
                 </HBox>
 
             </VBox>
-
+            <Text text="%form.cambiar.idioma" />
+            <Button onAction="#onCambiarIdioma" text="%btn.idioma">
+            <HBox.margin>
+               <Insets left="4.0" />
+            </HBox.margin></Button>
         </HBox>
 
         <HBox spacing="5">
-            <Button fx:id="botonAgregar" onMouseClicked="#onAgregarMedicamento" text="Agregar" />
-            <Button fx:id="botonActualizar" disable="true" onMouseClicked="#onActualizarMedicamento" text="Actualizar" />
-            <Button fx:id="botonEliminar" disable="true" onMouseClicked="#onEliminarMedicamento" text="Eliminar" />
-            <Button fx:id="botonBuscarRegistro" disable="true" onMouseClicked="#onBuscarRegistro" text="Buscar Registro" />
+            <Button fx:id="botonAgregar" onMouseClicked="#onAgregarMedicamento" text="%btn.agregar" />
+            <Button fx:id="botonActualizar" disable="true" onMouseClicked="#onActualizarMedicamento" text="%btn.actualizar" />
+            <Button fx:id="botonEliminar" disable="true" onMouseClicked="#onEliminarMedicamento" text="%btn.eliminar" />
+            <Button fx:id="botonBuscarRegistro" disable="true" onMouseClicked="#onBuscarRegistro" text="%btn.buscar_registro" />
             <padding>
                 <Insets top="7.0" />
             </padding>
@@ -105,20 +118,20 @@
 
     <TableView fx:id="tablaMedicamentos" prefHeight="210.0" prefWidth="448.0">
         <columns>
-            <TableColumn fx:id="columnaId" prefWidth="45.0" text="ID" />
-            <TableColumn fx:id="columnaReceta" prefWidth="65.0" text="Receta" />
-            <TableColumn fx:id="columnaTipo" prefWidth="95.0" text="Tipo" />
-            <TableColumn fx:id="columnaDescripcion" prefWidth="150.0" text="Descripción" />
-            <TableColumn fx:id="columnaAnioVencimiento" prefWidth="95.0" text="Vencimiento" />
-            <TableColumn fx:id="columnaPrecio" prefWidth="75.0" text="Precio" />
-            <TableColumn fx:id="columnaRecubierto" prefWidth="85.0" text="Recubierto" />
-            <TableColumn fx:id="columnaTipoComprimido" prefWidth="115.0" text="Tipo Comp." />
-            <TableColumn fx:id="columnaPediatrico" prefWidth="80.0" text="Pediátrico" />
-            <TableColumn fx:id="columnaSabor" prefWidth="75.0" text="Sabor" />
-            <TableColumn fx:id="columnaVia" prefWidth="110.0" text="Vía" />
-            <TableColumn fx:id="columnaRefrigeracion" prefWidth="100.0" text="Refrigeración" />
-            <TableColumn fx:id="columnaAmpollas" prefWidth="80.0" text="Ampollas" />
-            <TableColumn fx:id="columnaVolumen" prefWidth="80.0" text="Volumen" />
+            <TableColumn fx:id="columnaId" prefWidth="45.0" text="%col.id" />
+            <TableColumn fx:id="columnaReceta" prefWidth="65.0" text="%col.receta" />
+            <TableColumn fx:id="columnaTipo" prefWidth="95.0" text="%col.tipo" />
+            <TableColumn fx:id="columnaDescripcion" prefWidth="150.0" text="%col.descripcion" />
+            <TableColumn fx:id="columnaAnioVencimiento" prefWidth="95.0" text="%col.vencimiento" />
+            <TableColumn fx:id="columnaPrecio" prefWidth="75.0" text="%col.precio" />
+            <TableColumn fx:id="columnaRecubierto" prefWidth="85.0" text="%col.recubierto" />
+            <TableColumn fx:id="columnaTipoComprimido" prefWidth="115.0" text="%col.tipo_comp" />
+            <TableColumn fx:id="columnaPediatrico" prefWidth="80.0" text="%col.pediatrico" />
+            <TableColumn fx:id="columnaSabor" prefWidth="75.0" text="%col.sabor" />
+            <TableColumn fx:id="columnaVia" prefWidth="110.0" text="%col.via" />
+            <TableColumn fx:id="columnaRefrigeracion" prefWidth="100.0" text="%col.refrigeracion" />
+            <TableColumn fx:id="columnaAmpollas" prefWidth="80.0" text="%col.ampollas" />
+            <TableColumn fx:id="columnaVolumen" prefWidth="80.0" text="%col.volumen" />
         </columns>
     </TableView>
 

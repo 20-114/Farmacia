@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Jarabe extends Medicamento{
     public static final List<String> SABORES=
-            Arrays.asList("Frutilla","Naranja","Cereza");
+            Arrays.asList("Frutilla","Naranja","Cereza,");
 
     private Boolean esPediatrico;
     private String sabor;
@@ -25,7 +25,7 @@ public class Jarabe extends Medicamento{
     }
     public void setEsPediatrico(Boolean esPediatrico){
         if(esPediatrico==null){
-            throw new IllegalArgumentException("Debe indicar si es pediátrico o no.");
+            throw new IllegalArgumentException("err.jarabe.pediatrico_nulo");
         }
         this.esPediatrico = esPediatrico;
     }
@@ -34,7 +34,7 @@ public class Jarabe extends Medicamento{
     }
     public void setSabor(String sabor){
         if(sabor==null||!SABORES.contains(sabor)){
-            throw new IllegalArgumentException("Sabor no válido.Opciones:"+ SABORES);
+            throw new IllegalArgumentException("err.jarabe.sabor_invalido"+ SABORES);
         }
         this.sabor = sabor;
     }

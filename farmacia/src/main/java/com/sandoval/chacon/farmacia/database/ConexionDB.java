@@ -20,7 +20,7 @@ public class ConexionDB {
         try (
             Connection con = ConexionDB.obtenerConexion()) {
             System.out.println("Exito al conectar");
-            crearTablaMedicamentos();
+            //crearTablaMedicamentos();
             //eliminarTablaMedicamentos();
         } catch (SQLException ex) {
             System.out.println("Error al conectar:"+ex.getMessage());
