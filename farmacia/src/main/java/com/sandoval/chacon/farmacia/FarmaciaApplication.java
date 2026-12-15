@@ -14,7 +14,7 @@ public class FarmaciaApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(
                 FarmaciaApplication.class.getResource("farmacia-view.fxml"),
                 I18nManager.getBundle());
-        Scene scene = new Scene(fxmlLoader.load(), 1000, 550);
+        Scene scene = new Scene(fxmlLoader.load(), 1300, 600);
         stage.setTitle(I18nManager.get("app.title"));
         stage.setScene(scene);
         stage.show();

@@ -11,26 +11,32 @@
     </padding>
 
     <VBox>
-        <ComboBox fx:id="comboTipoMedicamento" promptText="%form.tipo_medicamento.prompt" />
-        <HBox>
+        <ComboBox fx:id="comboTipoMedicamento" promptText="%form.tipo_medicamento.prompt">
+         <VBox.margin>
+            <Insets bottom="10.0" />
+         </VBox.margin></ComboBox>
+        <HBox spacing="10">
             <VBox spacing="17">
                 <Text text="%form.receta" />
                 <Text text="%form.descripcion" />
                 <Text text="%form.anio_vencimiento" />
                 <Text text="%form.precio" />
             <padding>
-               <Insets right="4.0" />
+               <Insets left="15.0" />
             </padding>
+            <HBox.margin>
+               <Insets left="50.0" />
+            </HBox.margin>
             </VBox>
 
-            <VBox spacing="10">
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
                 <CheckBox fx:id="checkReceta" />
                 <TextField fx:id="txtDescripcion" />
                 <TextField fx:id="txtAnioVencimiento" />
                 <TextField fx:id="txtPrecio" />
-                <padding>
-                    <Insets right="7.0" />
-                </padding>
+            <HBox.margin>
+               <Insets right="200.0" />
+            </HBox.margin>
             </VBox>
 
             <VBox>
@@ -50,19 +56,22 @@
                     <VBox spacing="10">
                         <Text text="%form.jarabe.pediatrico" />
                         <ComboBox fx:id="comboTipoJArabe" promptText="%form.jarabe.sabor.prompt" />
-                  <HBox.margin>
-                     <Insets top="10.0" />
-                  </HBox.margin>
+                        <HBox.margin>
+                            <Insets top="10.0" />
+                        </HBox.margin>
                     </VBox>
                     <VBox>
                         <CheckBox fx:id="checkPediatrico" />
                         <padding>
                             <Insets left="50.0" />
                         </padding>
-                  <HBox.margin>
-                     <Insets top="10.0" />
-                  </HBox.margin>
+                        <HBox.margin>
+                            <Insets top="10.0" />
+                        </HBox.margin>
                     </VBox>
+               <padding>
+                  <Insets bottom="20.0" top="20.0" />
+               </padding>
                 </HBox>
                 <HBox fx:id="hboxInyectable" disable="true">
                     <GridPane hgap="8.0" vgap="8.0">
@@ -71,7 +80,10 @@
 
 
                         <Text text="%form.inyectable.refrigeracion" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <CheckBox fx:id="checkRefrigeracion" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <CheckBox fx:id="checkRefrigeracion" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <padding>
+                        <Insets left="25.0" />
+                     </padding></CheckBox>
 
 
                         <Text text="%form.inyectable.ampollas" GridPane.columnIndex="0" GridPane.rowIndex="2" />
@@ -80,16 +92,16 @@
 
                         <Text text="%form.inyectable.volumen" GridPane.columnIndex="0" GridPane.rowIndex="3" />
                         <TextField fx:id="txtVolumen" promptText="%form.inyectable.volumen.prompt" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                  <columnConstraints>
-                     <ColumnConstraints />
-                     <ColumnConstraints />
-                  </columnConstraints>
-                  <rowConstraints>
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                  </rowConstraints>
+                        <columnConstraints>
+                            <ColumnConstraints />
+                            <ColumnConstraints />
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints />
+                            <RowConstraints />
+                            <RowConstraints />
+                            <RowConstraints />
+                        </rowConstraints>
                     </GridPane>
                     <HBox.margin>
                         <Insets top="10.0" />
@@ -97,11 +109,8 @@
                 </HBox>
 
             </VBox>
-            <Text text="%form.cambiar.idioma" />
-            <Button onAction="#onCambiarIdioma" text="%btn.idioma">
-            <HBox.margin>
-               <Insets left="4.0" />
-            </HBox.margin></Button>
+         <HBox prefHeight="228.0" prefWidth="65.0" />
+
         </HBox>
 
         <HBox spacing="5">
@@ -109,6 +118,16 @@
             <Button fx:id="botonActualizar" disable="true" onMouseClicked="#onActualizarMedicamento" text="%btn.actualizar" />
             <Button fx:id="botonEliminar" disable="true" onMouseClicked="#onEliminarMedicamento" text="%btn.eliminar" />
             <Button fx:id="botonBuscarRegistro" disable="true" onMouseClicked="#onBuscarRegistro" text="%btn.buscar_registro" />
+            <HBox spacing="1.0" HBox.hgrow="ALWAYS">
+                <Text layoutX="10.0" text="%form.cambiar.idioma" HBox.hgrow="ALWAYS" />
+                <Button onAction="#onCambiarIdioma" text="%btn.idioma" HBox.hgrow="ALWAYS">
+            <HBox.margin>
+               <Insets left="4.0" />
+            </HBox.margin></Button>
+            <HBox.margin>
+               <Insets left="350.0" />
+            </HBox.margin>
+            </HBox>
             <padding>
                 <Insets top="7.0" />
             </padding>
