@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Jarabe extends Medicamento{
     public static final List<String> SABORES=
-            Arrays.asList("Frutilla","Naranja","Cereza,");
+            Arrays.asList("Frutilla","Naranja","Cereza");
 
     private Boolean esPediatrico;
     private String sabor;

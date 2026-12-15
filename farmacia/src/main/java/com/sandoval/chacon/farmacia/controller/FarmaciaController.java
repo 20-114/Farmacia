@@ -347,12 +347,12 @@ public class FarmaciaController {
         if (I18nManager.get("tipo.comprimido").equals(tipo)) {
             String tipoComp = comboTipoComprimido.getValue();
             if (tipoComp == null || !Comprimido.TIPOS.contains(tipoComp)) {
-                return fallo(comboTipoComprimido,I18nManager.get("err.comprimido.tipo_invalido", Comprimido.TIPOS));
+                return fallo(comboTipoComprimido,I18nManager.get("err.comprimido.tipo_invalido", obtenrTiposComprimidos()));
             }
         } else if(I18nManager.get("tipo.jarabe").equals(tipo)){
             String sabor = comboTipoJArabe.getValue();
             if (sabor == null || !Jarabe.SABORES.contains(sabor)) {
-                return fallo(comboTipoJArabe,I18nManager.get("err.jarabe.sabor_invalido", Jarabe.SABORES));
+                return fallo(comboTipoJArabe,I18nManager.get("err.jarabe.sabor_invalido", obtenrTiposSaborJarabe()));
             }
         } else {
             String via = txtViaAdministracion.getText() == null ? "" : txtViaAdministracion.getText().trim();
